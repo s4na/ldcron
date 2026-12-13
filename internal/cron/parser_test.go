@@ -1,6 +1,9 @@
 package cron_test
 
 import (
+	"math"
+	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/s4na/ldcron/internal/cron"
@@ -290,5 +293,24 @@ func TestParseSchedule_Invalid(t *testing.T) {
 				t.Errorf("expected error for %q, got nil", tt.expr)
 			}
 		})
+	}
+}
+
+func TestParseSchedule_LargeStepStopsAtFieldBoundary(t *testing.T) {
+	entries, err := cron.ParseSchedule("1/" + strconv.Itoa(math.MaxInt) + " * * * *")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(entries) != 1 || entries[0].Minute == nil || *entries[0].Minute != 1 {
+		t.Fatalf("expected only minute 1, got %+v", entries)
+	}
+}
+
+func TestValidateSchedule_WarningOnlyAppliesToInvalidDate(t *testing.T) {
+	for _, expr := range []string{"0 0 31 1,2 *", "0 0 31 2 1"} {
+		warnings := cron.ValidateSchedule(expr)
+		if len(warnings) != 1 || !strings.Contains(warnings[0], "day 31 does not exist in month 2") || strings.Contains(warnings[0], "never fire") {
+			t.Errorf("%q: expected only a February 31 warning, got %v", expr, warnings)
+		}
 	}
 }
