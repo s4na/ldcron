@@ -1,17 +1,17 @@
 class Ldcron < Formula
   desc "cron形式でlaunchdジョブを管理するmacOS CLIツール"
   homepage "https://github.com/s4na/ldcron"
-  version "0.1.30"
+  version "0.1.31"
   license "MIT"
 
   on_arm do
     url "https://github.com/s4na/ldcron/releases/download/v#{version}/ldcron-darwin-arm64.tar.gz"
-    sha256 "abc481ae2b2fc6ab6c1a92c256a705876f676ef281579aa86d7c5696f45c344e"
+    sha256 "0865538924ee7ed144e06b9118d32cc55e1c12150dd845b257520bc662905200"
   end
 
   on_intel do
     url "https://github.com/s4na/ldcron/releases/download/v#{version}/ldcron-darwin-amd64.tar.gz"
-    sha256 "58d9099cd22b3c4ea655d0430d16f1e2dbe231b83c9f791e266d3c0ce9bb3bf6"
+    sha256 "9d83b6a63b5a9df79c6b8a7970d314d49f9b13f052a9e1e5affc100817e0c22d"
   end
 
   def install
