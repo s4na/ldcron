@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/s4na/ldcron/actions/workflows/ci.yml/badge.svg)](https://github.com/s4na/ldcron/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Go](https://img.shields.io/badge/go-1.25%2B-blue)](go.mod)
+[![Go](https://img.shields.io/badge/go-1.27.5%2B-blue)](go.mod)
 [![macOS](https://img.shields.io/badge/macOS-12%2B-lightgrey)](https://github.com/s4na/ldcron)
 
 **cron式でmacOSのlaunchdジョブを管理するCLIツール。**
