@@ -8,7 +8,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var version = "0.1.29"
+var version = "0.1.30"
 
 var rootCmd = &cobra.Command{
 	Use:          "ldcron",
