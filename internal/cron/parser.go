@@ -74,7 +74,7 @@ func ValidateSchedule(expr string) []string {
 		return nil
 	}
 
-	// Parse month values (ignore step/range complexity — just grab the first value).
+	// Check every day and month combination, including lists, ranges and steps.
 	months, monthWild, err := expandField(monthPart, fieldSpecs[3])
 	if err != nil || monthWild {
 		return nil
@@ -90,7 +90,7 @@ func ValidateSchedule(expr string) []string {
 		for _, d := range days {
 			if d > max {
 				warnings = append(warnings,
-					fmt.Sprintf("warning: day %d does not exist in month %d — this schedule will never fire", d, m))
+					fmt.Sprintf("warning: day %d does not exist in month %d", d, m))
 			}
 		}
 	}
@@ -210,6 +210,10 @@ func expandStep(s string, slashIdx int, spec fieldSpec) ([]int, bool, error) {
 	var values []int
 	for i := lo; i <= hi; i += step {
 		values = append(values, i)
+		// Compare before adding: even a valid positive step can overflow int.
+		if step > hi-i {
+			break
+		}
 	}
 	return values, false, nil
 }
